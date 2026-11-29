@@ -38,8 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: { absolute: name ? `${name} | VIBES by SŌMA` : en ? "VIBES by SŌMA | Signature gatherings in Conakry" : "VIBES by SŌMA | Concepts signature à Conakry" },
     description: en
-      ? "VIBES by SŌMA, a SŌMA Experiences concept: signature gatherings in Conakry. Next edition: Sunset Ritual, 21 November 2026, Camayenne Beach."
-      : "VIBES by SŌMA, un concept de SŌMA Experiences : des rendez-vous signature à Conakry. Prochaine édition : Sunset Ritual, le 21 novembre 2026, plage Camayenne.",
+      ? "VIBES by SŌMA, a SŌMA Experiences concept: signature gatherings in Conakry. Next edition coming soon."
+      : "VIBES by SŌMA, un concept de SŌMA Experiences : des rendez-vous signature à Conakry. Prochaine édition bientôt annoncée.",
   };
 }
 

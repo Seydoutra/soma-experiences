@@ -23,10 +23,10 @@ export function useNow() {
   return now;
 }
 
-/** True while the event is upcoming or happening (also during server render). */
+/** True while the event is upcoming or happening (also during server render). Always false once EVENT.upcoming is off. */
 export function useEventLive() {
   const now = useNow();
-  return now === null || now < END;
+  return EVENT.upcoming && (now === null || now < END);
 }
 
 function parts(ms: number) {
@@ -124,10 +124,34 @@ export function DressCode({ lang }: { lang: Lang }) {
   );
 }
 
-/** Full edition feature: poster, facts, countdown, dress code, ticket CTA and QR code. Hidden once the event is over. */
+/** Shown in place of the edition feature while no new edition is announced. */
+export function NextEditionSoon({ lang, vibesLink = true }: { lang: Lang; vibesLink?: boolean }) {
+  return (
+    <section className="event section dark next-soon" id="evenement">
+      <div className="event-glow" />
+      <div className="container next-soon-inner">
+        <Reveal><Eyebrow light>{EVENT.concept}</Eyebrow></Reveal>
+        <SplitWords text={fr(lang, "Prochaine édition *bientôt annoncée.*", "Next edition *coming soon.*")} />
+        <Reveal delay={0.1}>
+          <p className="lede">{fr(lang,
+            `Merci à toutes et à tous pour ${EVENT.name} (${tx(lang, EVENT.edition)}). La prochaine édition de VIBES by SŌMA sera annoncée très bientôt : suivez-nous sur Instagram pour être les premiers informés.`,
+            `Thank you all for ${EVENT.name} (${tx(lang, EVENT.edition)}). The next VIBES by SŌMA edition will be announced very soon: follow us on Instagram to hear first.`)}</p>
+        </Reveal>
+        <Reveal delay={0.2} className="event-actions">
+          <Btn lang={lang} to={SOCIAL.instagram} external>{fr(lang, "Suivre sur Instagram", "Follow on Instagram")}</Btn>
+          {vibesLink
+            ? <Btn lang={lang} to="vibes" variant="ghost">{fr(lang, "Découvrir VIBES by SŌMA", "Discover VIBES by SŌMA")}</Btn>
+            : <Btn lang={lang} to="vibes/evenements" variant="ghost">{fr(lang, "Revivre les éditions", "Relive the editions")}</Btn>}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** Full edition feature: poster, facts, countdown, dress code, ticket CTA and QR code. Replaced by NextEditionSoon once the event is over. */
 export function EventSpotlight({ lang, vibesLink = true }: { lang: Lang; vibesLink?: boolean }) {
   const live = useEventLive();
-  if (!live) return null;
+  if (!live) return <NextEditionSoon lang={lang} vibesLink={vibesLink} />;
   return (
     <section className="event section dark" id="evenement">
       <div className="event-glow" />
@@ -165,7 +189,7 @@ export function EventSpotlight({ lang, vibesLink = true }: { lang: Lang; vibesLi
 /** Small chip used in heroes: edition name, days left, ticket link. */
 export function EventChip({ lang }: { lang: Lang }) {
   const now = useNow();
-  if (now !== null && now >= END) return null;
+  if (!EVENT.upcoming || (now !== null && now >= END)) return null;
   return (
     <a className="hero-chip" href={EVENT.tickets} target="_blank" rel="noreferrer">
       <span className="pulse" />{EVENT.concept} · <strong>{EVENT.name}</strong> · {whenLabel(lang, now)}<em>{fr(lang, "Billetterie", "Tickets")}<ArrowUpRight /></em>
@@ -183,7 +207,7 @@ export function HeaderTickets({ lang }: { lang: Lang }) {
 /** Compact banner for inner pages linked to the edition. */
 export function EventBanner({ lang }: { lang: Lang }) {
   const now = useNow();
-  if (now !== null && now >= END) return null;
+  if (!EVENT.upcoming || (now !== null && now >= END)) return null;
   return (
     <section className="section tight">
       <div className="container">

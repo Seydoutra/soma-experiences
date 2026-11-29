@@ -58,11 +58,16 @@ export const VIBES_EDITIONS: VibesEdition[] = [
     edition: EVENT.edition,
     date: EVENT.date,
     venue: EVENT.venue,
-    status: "upcoming",
-    intro: {
-      fr: "La nouvelle édition de VIBES by SŌMA : un rendez-vous au coucher du soleil sur la plage Camayenne, en Sunset Neutrals.",
-      en: "The new VIBES by SŌMA edition: a sunset gathering on Camayenne Beach, dressed in Sunset Neutrals.",
-    },
+    status: EVENT.upcoming ? "upcoming" : "past",
+    intro: EVENT.upcoming
+      ? {
+          fr: "La nouvelle édition de VIBES by SŌMA : un rendez-vous au coucher du soleil sur la plage Camayenne, en Sunset Neutrals.",
+          en: "The new VIBES by SŌMA edition: a sunset gathering on Camayenne Beach, dressed in Sunset Neutrals.",
+        }
+      : {
+          fr: "La deuxième édition de VIBES by SŌMA : un rendez-vous au coucher du soleil sur la plage Camayenne, le 21 novembre 2026, en Sunset Neutrals.",
+          en: "The second VIBES by SŌMA edition: a sunset gathering on Camayenne Beach, on 21 November 2026, dressed in Sunset Neutrals.",
+        },
     ingredients: { fr: ["Coucher de soleil", "Plage Camayenne", "Musique", "Sunset Neutrals"], en: ["Sunset", "Camayenne Beach", "Music", "Sunset Neutrals"] },
     gallery: [],
   },

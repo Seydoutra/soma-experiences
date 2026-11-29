@@ -37,10 +37,13 @@ export const SOCIAL = {
 };
 
 /**
- * Next VIBES by SŌMA edition (VIBES is a concept created by SŌMA Experiences;
+ * Latest VIBES by SŌMA edition (VIBES is a concept created by SŌMA Experiences;
  * each event is a new edition). Conakry is UTC+0.
+ * `upcoming: false` hides every countdown, ticket and "next edition" block and shows
+ * "Prochaine édition bientôt annoncée" instead. Set it back to true for the next edition.
  */
 export const EVENT = {
+  upcoming: false,
   slug: "sunset-ritual",
   name: "Sunset Ritual",
   concept: "VIBES by SŌMA",

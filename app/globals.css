@@ -208,6 +208,8 @@ h1, h2, h3 { margin: 0; font-weight: 500; letter-spacing: -0.035em; line-height:
 .event { overflow: hidden; border-top: 1px solid var(--line-light); }
 .event-glow { position: absolute; right: -10%; top: 10%; width: 800px; height: 800px; background: radial-gradient(closest-side, rgba(224, 119, 61, 0.22), transparent); pointer-events: none; }
 .event-grid { position: relative; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(36px, 6vw, 90px); align-items: center; }
+.next-soon-inner { position: relative; max-width: 760px; text-align: center; margin-inline: auto; }
+.next-soon-inner .event-actions { justify-content: center; }
 .event-media { position: relative; }
 .event-media .parallax { aspect-ratio: 4 / 5; border-radius: 30px; box-shadow: 0 0 0 1px rgba(234, 212, 168, 0.16), 0 40px 100px -40px rgba(224, 119, 61, 0.55); }
 .event-badge { position: absolute; left: 18px; top: 18px; padding: 8px 14px; border-radius: 999px; background: rgba(13, 11, 9, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(246, 241, 231, 0.18); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; }
@@ -880,6 +882,9 @@ a.vibes-edition { color: var(--ivory); }
 .vibes-edition img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .vibes-edition::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 20%, rgba(15, 9, 6, 0.9)); }
 .vibes-edition.past img { filter: grayscale(0.6); }
+.vibes-edition-poster { position: absolute; inset: 0; z-index: -2; }
+.vibes-edition-poster .sunset-poster { height: 100%; min-height: 0; }
+.vibes-edition-poster .sp-copy { display: none; }
 .vibes-edition.upcoming { background: radial-gradient(circle at 85% 20%, rgba(255, 210, 127, 0.55), transparent 45%), var(--gold-grad); }
 .vibes-edition.upcoming::before { background: linear-gradient(180deg, transparent 30%, rgba(15, 9, 6, 0.55)); }
 .vibes-edition.upcoming span { background: var(--night); color: var(--gold-light); border: 0; }
