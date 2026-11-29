@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CalendarDays, Check, MapPin, Ticke
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { EVENT, IMG, type Lang, tx, waLink } from "../soma/data";
 import { Btn, Eyebrow, L } from "../soma/chrome";
-import { Countdown, DressCode, EventBanner, EventChip, EventFacts, EventSpotlight, SunsetPoster, useEventLive } from "../soma/event";
+import { Countdown, DressCode, EventBanner, EventChip, EventFacts, EventSpotlight, NextEditionSoon, SunsetPoster, useEventLive } from "../soma/event";
 import { EASE, Marquee, ParallaxImage, Reveal, ScrollHighlight, SplitWords, Spotlight } from "../soma/motion";
 import { COLLABS, FORMATS, NEXT_EDITION, PAST_EDITIONS, PILLARS, VIBES_CONTACT, VIBES_EDITIONS, VIBES_GALLERY, VIBES_SOCIAL, vpath, type VibesEdition } from "./data";
 import { VibesPageHero } from "./chrome";
@@ -44,7 +44,9 @@ function VibesHero({ lang }: { lang: Lang }) {
           VIBES<em>by SŌMA</em>
         </motion.h1>
         <motion.p className="vibes-hero-intro" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6, duration: 0.9, ease: EASE }}>
-          {fr(lang, "Un concept de SŌMA Experiences : des rendez-vous signature à Conakry, autour de la musique, du style et du partage. Prochaine édition : Sunset Ritual, le 21 novembre 2026.", "A SŌMA Experiences concept: signature gatherings in Conakry, around music, style and sharing. Next edition: Sunset Ritual, on 21 November 2026.")}
+          {EVENT.upcoming
+            ? fr(lang, "Un concept de SŌMA Experiences : des rendez-vous signature à Conakry, autour de la musique, du style et du partage. Prochaine édition : Sunset Ritual, le 21 novembre 2026.", "A SŌMA Experiences concept: signature gatherings in Conakry, around music, style and sharing. Next edition: Sunset Ritual, on 21 November 2026.")
+            : fr(lang, "Un concept de SŌMA Experiences : des rendez-vous signature à Conakry, autour de la musique, du style et du partage. Prochaine édition bientôt annoncée.", "A SŌMA Experiences concept: signature gatherings in Conakry, around music, style and sharing. Next edition coming soon.")}
         </motion.p>
         <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8, duration: 0.9, ease: EASE }}>
           {live
@@ -58,7 +60,9 @@ function VibesHero({ lang }: { lang: Lang }) {
 }
 
 function VibesTicker({ lang }: { lang: Lang }) {
-  const words = lang === "fr" ? ["Sunset Ritual", "Édition 02", "21.11.2026", "Plage Camayenne", "Sunset Neutrals", "Musique", "Style", "Partage"] : ["Sunset Ritual", "Edition 02", "21.11.2026", "Camayenne Beach", "Sunset Neutrals", "Music", "Style", "Sharing"];
+  const words = EVENT.upcoming
+    ? (lang === "fr" ? ["Sunset Ritual", "Édition 02", "21.11.2026", "Plage Camayenne", "Sunset Neutrals", "Musique", "Style", "Partage"] : ["Sunset Ritual", "Edition 02", "21.11.2026", "Camayenne Beach", "Sunset Neutrals", "Music", "Style", "Sharing"])
+    : (lang === "fr" ? ["Prochaine édition bientôt annoncée", "Sunset Ritual", "ONOMO Vibes", "Conakry", "Musique", "Style", "Partage"] : ["Next edition coming soon", "Sunset Ritual", "ONOMO Vibes", "Conakry", "Music", "Style", "Sharing"]);
   return (
     <section className="vibes-ticker">
       <Marquee speed={34}>{words.map((w) => <span key={w}>{w}<i aria-hidden>✺</i></span>)}</Marquee>
@@ -128,7 +132,7 @@ function PastCard({ lang, e }: { lang: Lang; e: VibesEdition }) {
   return (
     <Reveal delay={0.1}>
       <L lang={lang} to={vpath(`evenements/${e.slug}`)} className="vibes-edition past" data-cursor="view">
-        {e.image && <img src={e.image} alt={`${e.name}, ${e.subtitle ?? ""}`} loading="lazy" />}
+        {e.image ? <img src={e.image} alt={e.subtitle ? `${e.name}, ${e.subtitle}` : e.name} loading="lazy" /> : <div className="vibes-edition-poster" aria-hidden><SunsetPoster lang={lang} compact /></div>}
         <div>
           <span>{fr(lang, "Édition précédente", "Past edition")} · {tx(lang, e.edition)}</span>
           <h3>{e.name} {e.subtitle && <em>{e.subtitle}</em>}</h3>
@@ -247,7 +251,9 @@ export function EventsPage({ lang, slug }: { lang: Lang; slug: string }) {
   if (e) return e.status === "upcoming" ? <UpcomingDetail lang={lang} e={e} /> : <PastDetail lang={lang} e={e} />;
   return (
     <>
-      <VibesPageHero lang={lang} label={fr(lang, "Événements", "Events")} title={fr(lang, "Une édition, *un rituel.*", "One edition, *one ritual.*")} intro={fr(lang, "Chaque événement VIBES by SŌMA est une nouvelle édition. Découvrez la prochaine et revivez les précédentes.", "Every VIBES by SŌMA event is a new edition. Discover the next one and relive the previous ones.")} />
+      <VibesPageHero lang={lang} label={fr(lang, "Événements", "Events")} title={fr(lang, "Une édition, *un rituel.*", "One edition, *one ritual.*")} intro={EVENT.upcoming
+        ? fr(lang, "Chaque événement VIBES by SŌMA est une nouvelle édition. Découvrez la prochaine et revivez les précédentes.", "Every VIBES by SŌMA event is a new edition. Discover the next one and relive the previous ones.")
+        : fr(lang, "Chaque événement VIBES by SŌMA est une nouvelle édition. Revivez les précédentes : la prochaine sera bientôt annoncée.", "Every VIBES by SŌMA event is a new edition. Relive the previous ones: the next one will be announced soon.")} />
       <EventSpotlight lang={lang} vibesLink={false} />
       <EditionsList lang={lang} />
       <GroupBlock lang={lang} />
@@ -293,19 +299,27 @@ function UpcomingDetail({ lang, e }: { lang: Lang; e: VibesEdition }) {
 function PastDetail({ lang, e }: { lang: Lang; e: VibesEdition }) {
   return (
     <>
-      <VibesPageHero lang={lang} label={e.name} crumbs={[{ to: "evenements", label: fr(lang, "Événements", "Events") }]} title={`${e.name} *${e.subtitle ?? ""}.*`} intro={tx(lang, e.intro)} image={e.image} />
+      <VibesPageHero lang={lang} label={e.name} crumbs={[{ to: "evenements", label: fr(lang, "Événements", "Events") }]} title={e.subtitle ? `${e.name} *${e.subtitle}.*` : `${e.name.split(" ").slice(0, -1).join(" ")} *${e.name.split(" ").slice(-1)[0]}.*`} intro={tx(lang, e.intro)} image={e.image} />
       <section className="section">
-        <div className="container story">
-          <Reveal><Eyebrow>{tx(lang, e.edition)} · VIBES by SŌMA</Eyebrow></Reveal>
+        <div className={e.slug === EVENT.slug ? "container sunset-detail" : "container story"}>
+          {e.slug === EVENT.slug && <Reveal className="event-media"><SunsetPoster lang={lang} /></Reveal>}
+          {e.slug !== EVENT.slug && <Reveal><Eyebrow>{tx(lang, e.edition)} · VIBES by SŌMA</Eyebrow></Reveal>}
           <div>
-            <p className="vibes-facts dark-facts"><span><CalendarDays />{tx(lang, e.date)}</span><span><MapPin />{tx(lang, e.venue)}</span></p>
+            {e.slug === EVENT.slug && <Reveal><Eyebrow>{fr(lang, "Édition passée", "Past edition")} · {tx(lang, e.edition)} · VIBES by SŌMA</Eyebrow></Reveal>}
+            {e.slug === EVENT.slug
+              ? <Reveal><EventFacts lang={lang} /></Reveal>
+              : <p className="vibes-facts dark-facts"><span><CalendarDays />{tx(lang, e.date)}</span><span><MapPin />{tx(lang, e.venue)}</span></p>}
             <div className="vibes-ingredients">{e.ingredients[lang].map((x, i) => <Reveal key={x} delay={i * 0.06}><span>{x}</span></Reveal>)}</div>
+            {e.slug === EVENT.slug && <Reveal><DressCode lang={lang} /></Reveal>}
           </div>
         </div>
       </section>
-      <section className="section tight">
-        <div className="container shots">{e.gallery.slice(0, 3).map((src, i) => <Reveal key={src} delay={i * 0.08} className={`shot shot-${i}`}><ParallaxImage src={src} alt="" amount={8} /></Reveal>)}</div>
-      </section>
+      {e.gallery.length > 0 && (
+        <section className="section tight">
+          <div className="container shots">{e.gallery.slice(0, 3).map((src, i) => <Reveal key={src} delay={i * 0.08} className={`shot shot-${i}`}><ParallaxImage src={src} alt="" amount={8} /></Reveal>)}</div>
+        </section>
+      )}
+      {!EVENT.upcoming && <NextEditionSoon lang={lang} vibesLink={false} />}
       <EventBanner lang={lang} />
       <GroupBlock lang={lang} />
     </>

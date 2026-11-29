@@ -123,7 +123,7 @@ export function WorldDetail({ lang, slug }: { lang: Lang; slug: string }) {
             <div className="world-services">
               {w.services[lang].map((s, i) => <Reveal key={s} delay={i * 0.08}><Spotlight className="ws-card"><span>0{i + 1}</span><h3>{s}</h3></Spotlight></Reveal>)}
             </div>
-            <Reveal className="row-actions">{w.site && <Btn lang={lang} to={w.site}>{fr(lang, `Visiter le site ${w.name}`, `Visit the ${w.name} site`)}</Btn>}{w.slug === "vibes-by-soma" ? <Btn lang={lang} to={EVENT.tickets} external variant="dark">{fr(lang, "Prendre mon pass", "Get my pass")}</Btn> : <Btn lang={lang} to="reservation" variant={w.site ? "dark" : "gold"}>{fr(lang, `Réserver avec ${w.name}`, `Book with ${w.name}`)}</Btn>}<Btn lang={lang} to={waLink(fr(lang, `Bonjour ${w.name}, je souhaite des informations.`, `Hello ${w.name}, I’d like some information.`))} external variant="dark">WhatsApp</Btn></Reveal>
+            <Reveal className="row-actions">{w.site && <Btn lang={lang} to={w.site}>{fr(lang, `Visiter le site ${w.name}`, `Visit the ${w.name} site`)}</Btn>}{w.slug === "vibes-by-soma" ? (EVENT.upcoming ? <Btn lang={lang} to={EVENT.tickets} external variant="dark">{fr(lang, "Prendre mon pass", "Get my pass")}</Btn> : null) : <Btn lang={lang} to="reservation" variant={w.site ? "dark" : "gold"}>{fr(lang, `Réserver avec ${w.name}`, `Book with ${w.name}`)}</Btn>}<Btn lang={lang} to={waLink(fr(lang, `Bonjour ${w.name}, je souhaite des informations.`, `Hello ${w.name}, I’d like some information.`))} external variant="dark">WhatsApp</Btn></Reveal>
           </div>
         </div>
       </section>

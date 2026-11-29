@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-Le prochain événement (date, lien de billetterie) se met à jour dans `components/soma/data.ts` (`EVENT`). Les blocs événement disparaissent automatiquement une fois la date passée.
+Le prochain événement (date, lien de billetterie) se met à jour dans `components/soma/data.ts` (`EVENT`). Les blocs événement disparaissent automatiquement une fois la date passée. Quand `EVENT.upcoming` vaut `false`, l’édition passe en « édition passée » et le site affiche « Prochaine édition bientôt annoncée » ; remettez-le à `true` avec les infos de la nouvelle édition.
 
 ## Publication
 
